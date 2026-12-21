@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 #
 # Beskrivning: Samlar in grundläggande systeminformation för Linux
 # Author: Anders
@@ -11,15 +12,20 @@ CYAN='\033[0;36m'
 NC='\033[0m'  # Återställer färg
 
 # Rensa skärmen och skriv ut en tydlig banner
-clear
+clear 2>/dev/null || true
 
-echo -e "${CYAN}==================================${NC}"
-echo -e "${CYAN}       SYSTEMINFO LINUX${NC}"
-echo -e "${CYAN}==================================${NC}"
+# ASCII-banner för SYSTEMINFO LINUX
+printf '%b%s%b\n' "$CYAN"   '  +--------------------------------------------------------------------------+' "$NC"
+printf '%b%s%b\n' "$GREEN"  '  |   ___  __   __  ___   _____   ___   __  __   ___   _   _   ___    ___    |' "$NC"
+printf '%b%s%b\n' "$CYAN"   '  |  / __| \ \ / / / __| |_   _| | __| |  \/  | |_ _| | \ | | | __|  / _ \   |' "$NC"
+printf '%b%s%b\n' "$GREEN"  '  |  \__ \  \ V /  \__ \   | |   | _|  | |\/| |  | |  |  \| | | _|  | (_) |  |' "$NC"
+printf '%b%s%b\n' "$CYAN"   '  |  |___/   |_|   |___/   |_|   |___| |_|  |_| |___| |_|\__| |_|    \___/   |' "$NC"
+printf '%b%s%b\n' "$GREEN"  '  |                              L  I  N  U  X                               |' "$NC"
+printf '%b%s%b\n' "$CYAN"   '  +--------------------------------------------------------------------------+' "$NC"
 
 echo
 echo -e "${GREEN}[*] --- Aktiv user --- [*]${NC}"
-echo -e "${YELLOW}$USER${NC}"
+echo -e "${YELLOW}${USER:-unknown}${NC}"
 
 echo
 echo -e "${GREEN}[*] --- ID och grupper --- [*]${NC}"
@@ -31,7 +37,7 @@ uptime
 
 echo
 echo -e "${GREEN}[*] --- Konton med shell --- [*]${NC}"
-cat /etc/passwd | grep "sh$"
+grep "sh$" /etc/passwd || true
 
 echo
 echo -e "${GREEN}[*] --- Visar inloggade användare --- [*]${NC}"
