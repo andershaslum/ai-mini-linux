@@ -4,6 +4,20 @@ set -euo pipefail
 # Beskrivning: Samlar in grundläggande systeminformation för Linux
 # Author: Anders
 # Last Update: 2026-12-08
+#
+# DATAINSAMLING:
+# Skriptet skriver ut systemdata till terminalen (stdout).
+# Ingen data lagras permanent eller skickas över nätverket.
+# - Användaridentitet: $USER, id
+# - Systemstatus: uptime
+# - Konto-inventering: /etc/passwd (konton med shell)
+# - Session: who
+# - System fingerprint: uname -a, hostnamectl
+# - Lagring: lsblk
+# - Nätverk: ip a, ss -tulpn
+#
+# OBS: Skriptet samlar inte in hemligheter (t.ex. lösenord, tokens).
+#      Dela inte skriptets utdata offentligt/externt.
 
 # Färgkoder för utdata i terminalen
 GREEN='\033[1;32m'
