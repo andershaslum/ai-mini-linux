@@ -1,0 +1,14 @@
+name: ShellCheck
+on: [push, pull_request]
+
+# Följ principen om minsta privilegium
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck
+        run: ./tests/shellcheck.sh

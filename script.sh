@@ -37,47 +37,36 @@ printf '%b%s%b\n' "$CYAN"   '  |  |___/   |_|   |___/   |_|   |___| |_|  |_| |__
 printf '%b%s%b\n' "$GREEN"  '  |                              L  I  N  U  X                               |' "$NC"
 printf '%b%s%b\n' "$CYAN"   '  +--------------------------------------------------------------------------+' "$NC"
 
-echo
-echo -e "${GREEN}[*] --- Aktiv user --- [*]${NC}"
-echo -e "${YELLOW}${USER:-unknown}${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- AKTIV ANVÄNDARE --- [*]' "$NC"
+printf '%b%s%b\n' "$YELLOW" "${USER:-unknown}" "$NC"
 
-echo
-echo -e "${GREEN}[*] --- ID och grupper --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- ID OCH GRUPPER --- [*]' "$NC"
 id
 
-echo
-echo -e "${GREEN}[*] --- Systemets uptime --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- SYSTEMETS UPTIME --- [*]' "$NC"
 uptime
 
-echo
-echo -e "${GREEN}[*] --- Konton med shell --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- KONTON MED SHELL --- [*]' "$NC"
 grep "sh$" /etc/passwd || true
 
-echo
-echo -e "${GREEN}[*] --- Visar inloggade användare --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- INLOGGADE ANVÄNDARE --- [*]' "$NC"
 who
 
-echo
-echo -e "${GREEN}[*] --- Information om kernel, OS, arkitektur --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- SYSTEMINFORMATION --- [*]' "$NC"
 uname -a
 
-echo
-echo -e "${GREEN}[*] --- Visar värdnamn, arkitektur, OS, VM(?) m.m. --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- VÄRDNAMN OCH OS --- [*]' "$NC"
 hostnamectl
 
-echo
-echo -e "${GREEN}[*] --- Listar lagringsenheter --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- LAGRINGSENHETER --- [*]' "$NC"
 lsblk
 
-echo
-echo -e "${GREEN}[*] --- Visar IP, nätverkskort, Default Gateway --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- NÄTVERK OCH IP --- [*]' "$NC"
 ip a
 
-echo
-echo -e "${GREEN}[*] --- Visar nätverksanslutningar & portar som lyssnar lokalt --- [*]${NC}"
+printf '\n%b%s%b\n' "$GREEN"   '[*] --- NÄTVERKSANSLUTNINGAR --- [*]' "$NC"
 ss -tulpn
 
-echo
-echo -e "${CYAN}==================================${NC}"
-echo -e "${CYAN}          KLART!${NC}"
-echo -e "${CYAN}==================================${NC}"
+printf '\n%b%s%b\n' "$CYAN"   '==========================================================================' "$NC"
+printf '%b%s%b\n' "$CYAN"   '                                 KLART!                                   ' "$NC"
+printf '%b%s%b\n' "$CYAN"   '==========================================================================' "$NC"
