@@ -2,7 +2,8 @@
 
 Guidance for agents working in this repository.
 
-## Coding rules.
+## Coding rules
+- Use Bash with strict mode (`set -euo pipefail`) in shell scripts.
 - Keep scripts `shellcheck` clean; avoid unsafe or unquoted expansions.
 - Use standard Linux tools only: no package installs, network fetches, or new external dependencies.
 
@@ -14,4 +15,4 @@ Guidance for agents working in this repository.
 - Commits and PRs created with AI assistance are marked with the line `Assisted-by: OpenCode (<model>)` in the commit message and the `ai-assisted` label on the PR.
 
 ## Priority
-- If a skill contradicts these ruls, AGENTS.md always wins.
+- If a skill contradicts these rules, AGENTS.md always wins.
