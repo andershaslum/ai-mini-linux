@@ -10,11 +10,11 @@ set -euo pipefail
 # No data is stored persistently or sent over the network.
 # - User identity: $USER, id
 # - System status: uptime
-# - Account inventory: /etc/passwd (accounts with shell)
+# - Account inventory: /etc/passwd (lists system accounts with shell access)
 # - Session: who
 # - System fingerprint: uname -a, hostnamectl
 # - Storage: lsblk
-# - Network: ip a, ss -tulpn
+# - Network: ip a, ss -tulpn (requires root for full details)
 #
 # NOTE: The script does not collect secrets (e.g., passwords, tokens).
 #       Do not share the script's output publicly.
@@ -65,7 +65,12 @@ printf '\n%b%s%b\n' "$GREEN"   '[*] --- NETWORK AND IP --- [*]' "$NC"
 ip a
 
 printf '\n%b%s%b\n' "$GREEN"   '[*] --- NETWORK CONNECTIONS --- [*]' "$NC"
-ss -tulpn
+if [[ $EUID -ne 0 ]]; then
+   printf '%b%s%b\n' "$YELLOW" "[!] Note: Run as root to see process information for connections" "$NC"
+   ss -tuln 2>/dev/null || true
+else
+   ss -tulpn
+fi
 
 printf '\n%b%s%b\n' "$CYAN"   '==========================================================================' "$NC"
 printf '%b%s%b\n' "$CYAN"   '                                 DONE!                                    ' "$NC"
